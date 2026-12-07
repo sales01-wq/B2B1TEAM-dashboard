@@ -2410,7 +2410,7 @@ async function doRefresh(mode) {
       postComputedToServer(computed); // 다른 사람에게 가벼운 계산결과 공유
       label = `${kstLabel(computed.generatedAt)} (${mode === "refresh" ? "구글시트 새로고침" : "공용 저장 데이터"})`;
       msg = mode === "refresh"
-        ? `✓ ${kstLabel(computed.generatedAt)} 기준으로 새로고침 완료 — 다른 사람이 열어도 이 데이터가 보여요`
+        ? `✓ ${kstLabel(computed.generatedAt)} 기준으로 새로고침 완료 — 다른 사람이 열어도 이 데이터가 보여요 · Apps Script ${data.scriptVersion || "예전 버전 (새 버전으로 다시 배포 필요)"}`
         : `✓ 마지막 새로고침(${kstLabel(computed.generatedAt)}) 데이터를 불러왔어요.`;
     }
     applyNewDataAndRerender(label);
