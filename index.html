@@ -2089,6 +2089,9 @@ function buildPlanAndChannels(rows) {
     console.log(`  ${mo}월: target=col${tc}("${headerRow[tc]}") plan=col${pc}("${headerRow[pc]}") actual=col${ac}("${headerRow[ac]}") forecast=col${fc}("${headerRow[fc]}")`);
   });
 
+  // 상반기/하반기 요약 열도 헤더 글자로 찾음 (월 블록이 늘어나면 열 번호가 밀림). 못 찾으면 예전 위치 사용
+  const colOf = (label, fallback) => { const i = headerRow.findIndex((x) => typeof x === "string" && x.trim() === label); return i >= 0 ? i : fallback; };
+  const H1C = colOf("상반기 목표", 40), H2C = colOf("하반기 목표", 82);
   const CATS = { "B2B 전체": 11, "성분에디터": 20, "밀크터치": 31, "마미케어": 42 };
   const val = (r, c) => (c >= 0 && r && r[c] !== undefined ? gnum(r[c]) : 0);
 
@@ -2099,8 +2102,8 @@ function buildPlanAndChannels(rows) {
     plan[name] = {
       monthly,
       annual: { actual2025: val(r, 1), target2026: val(r, 2), plan2026: val(r, 3) },
-      h1: { target: val(r, 40), actual: val(r, 41), rate: val(r, 42) },
-      h2: { target: val(r, 82), revised: val(r, 83), gap: val(r, 84), growthVsH1: val(r, 85), yoy: val(r, 86) },
+      h1: { target: val(r, H1C), actual: val(r, H1C + 1), rate: val(r, H1C + 2) },
+      h2: { target: val(r, H2C), revised: val(r, H2C + 1), gap: val(r, H2C + 2), growthVsH1: val(r, H2C + 3), yoy: val(r, H2C + 4) },
     };
   });
 
@@ -2115,8 +2118,8 @@ function buildPlanAndChannels(rows) {
       const r = rows[rIdx];
       out[label] = {
         annual: { target2026: val(r, 2), plan2026: val(r, 3) },
-        h1: { target: val(r, 40), actual: val(r, 41) },
-        h2: { target: val(r, 82), revised: val(r, 83), gap: val(r, 84) },
+        h1: { target: val(r, H1C), actual: val(r, H1C + 1) },
+        h2: { target: val(r, H2C), revised: val(r, H2C + 1), gap: val(r, H2C + 2) },
         monthly: MONTHS.map(([m, tc, pc, ac, fc]) => ({ month: m, target: val(r, tc), plan: val(r, pc), actual: val(r, ac), forecast: val(r, fc) })),
       };
     });
